@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace DiakokJSON
 {
@@ -37,6 +38,11 @@ namespace DiakokJSON
             Diak d1 = new Diak(new Nev(keresztNev.Text, vezetekNev.Text), teloSzam.Text, email.Text, int.Parse(zsebPenz.Text), teloTipus.Text);
             diakok.Add(d1);
             dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
             string fajlba = JsonSerializer.Serialize(diakok);
             File.WriteAllText("diakok.json", fajlba);
         }
