@@ -46,5 +46,28 @@ namespace DiakokJSON
             string fajlba = JsonSerializer.Serialize(diakok);
             File.WriteAllText("diakok.json", fajlba);
         }
+
+
+        private void Kiiras()
+        {
+            dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize(diakok);
+            File.WriteAllText("diakok.json", fajlba);
+        }
+
+        private void Torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
+                diakok.Remove(d);
+                Kiiras();
+            }
+        }
     }
 }

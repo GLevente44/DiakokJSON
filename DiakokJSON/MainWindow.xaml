@@ -29,7 +29,8 @@
                 <ComboBoxItem Content="iphone"/>
                 <ComboBoxItem Content="egyéb"/>
             </ComboBox>
-            <Button Content="Hozzáadás" Click="Hozzaadas"/>
+            <Button Content="Hozzáadás" Click="Hozzaadas" Margin="5"/>
+            <Button Content="Törlés" Click="Torles" Margin="5"/>
         </StackPanel>
     </Grid>
 </Window>
