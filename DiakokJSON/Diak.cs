@@ -9,10 +9,15 @@ namespace DiakokJSON
 
         public string keresztnév { get; set; }
         public string vezetéknév { get; set; }
-        public Nev(string keresztnev, string vezeteknev)
+
+        public override string ToString()
         {
-            this.keresztnév = keresztnev;
-            this.vezetéknév = vezeteknev;
+            return vezetéknév + " " + keresztnév;
+        }
+        public Nev(string keresztnév, string vezetéknév)
+        {
+            this.keresztnév = keresztnév;
+            this.vezetéknév = vezetéknév;
         }
 
     }
@@ -22,15 +27,15 @@ namespace DiakokJSON
         public Nev név { get; set; }
         public string telefonszám { get; set; }
         public string emailcím { get; set; }
-        public int sebpénz {  get; set; }
-        public string telefonTipus { get; set; } 
-        public Diak(Nev név, string telefonszám, string emailcím, int sebpénz, string telefonTipus)
+        public int zsebpénz {  get; set; }
+        public string telefonTípus { get; set; } 
+        public Diak(Nev név, string telefonszám, string emailcím, int zsebpénz, string telefonTípus)
         {
             this.név = név;
             this.telefonszám = telefonszám;
             this.emailcím = emailcím;
-            this.sebpénz = sebpénz;
-            this.telefonTipus = telefonTipus;
+            this.zsebpénz = zsebpénz;
+            this.telefonTípus = telefonTípus;
         }
     }
 
