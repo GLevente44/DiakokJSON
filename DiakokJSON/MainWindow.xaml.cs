@@ -72,7 +72,18 @@ namespace DiakokJSON
 
         private void Modositas(object sender, RoutedEventArgs e)
         {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
 
+                d.név.keresztnév = keresztNev.Text;
+                d.név.vezetéknév = vezetekNev.Text;
+                d.telefonszám = teloSzam.Text;
+                d.emailcím = email.Text;
+                d.zsebpénz = int.Parse(zsebPenz.Text);
+                d.telefonTípus = teloTipus.Text;
+                Kiiras();
+            }
         }
 
         private void Kivalasztas(object sender, SelectionChangedEventArgs e)
